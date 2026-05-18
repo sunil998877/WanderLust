@@ -1,0 +1,48 @@
+<% layout("/layouts/boilerplate") %>
+    <div class="row mt-5">
+        <div class="col-md-8 offset-md-2">
+            <div class="card shadow-lg p-4">
+                <h3 class="card-title text-center" style="color: #6C757D;">Create a new Listing ✨</h3>
+                <form method="POST" action="/listing" novalidate class="needs-validation" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="title" class="form-label fw-bold" style="color: #6C757D;">Title</label>
+                        <input name="listing[title]" placeholder="Add a catchy title" type="text" class="form-control" required>
+                        <div class="valid-feedback">Title looks good!</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label fw-bold" style="color: #6C757D;">Description</label>
+                        <textarea name="listing[description]" class="form-control" rows="5" required></textarea>
+                        <div class="invalid-feedback">Please enter a short description</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="image" class="form-label fw-bold" style="color: #6C757D;">Upload Listing Image</label>
+                        <input name="listing[image]" type="file" class="form-control" required>
+                        <div class="invalid-feedback">Please upload an image for your listing.</div>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label for="price" class="form-label fw-bold" style="color: #6C757D;">Price</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₹</span>
+                                <input name="listing[price]" placeholder="1200" class="form-control" required>
+                                <div class="invalid-feedback">Price should be valid</div>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <label for="country" class="form-label fw-bold" style="color: #6C757D;">Country</label>
+                            <input name="listing[country]" placeholder="India" type="text" class="form-control" required>
+                            <div class="invalid-feedback">Country name should be valid</div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="location" class="form-label fw-bold" style="color: #6C757D;">Location</label>
+                        <input name="listing[location]" placeholder="Ranchi, Jharkhand" type="text" class="form-control" required>
+                        <div class="invalid-feedback">Location should be valid</div>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary add-btn mt-3" type="submit">Create Listing</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
